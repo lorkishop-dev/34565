@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — kirpc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #121212;
+      --color-surface: #1E1E1E;
+      --color-border: #333333;
+      --color-text: #E0E0E0;
+      --color-text-secondary: #A0A0A0;
+      --color-heading: #FFFFFF;
+      --color-accent: #F5B700;
+      --color-accent-hover: #FFD23D;
+      --color-footer-bg: #0A0A0A;
+      --color-footer-text: #888888;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    
+    .header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-border);
+      background-color: var(--color-bg);
+    }
+    .header__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-heading);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .logo__accent { color: var(--color-accent); }
+    .nav__list {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav__link {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav__link:hover { color: var(--color-accent); }
+    .nav__link--active { color: var(--color-accent); }
+
+   
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .hero__title {
+      font-size: 2.5rem;
+      color: var(--color-heading);
+      margin-bottom: 12px;
+    }
+    .hero__title span { color: var(--color-accent); }
+    .hero__subtitle {
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Contact Cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 20px 0 60px;
+    }
+
+    .contact-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .contact-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-4px);
+    }
+    .contact-card__icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+    .contact-card h3 {
+      color: var(--color-heading);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .contact-card p {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .contact-card .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      background-color: var(--color-accent);
+      color: #121212;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .contact-card .btn:hover { background-color: var(--color-accent-hover); }
+    .contact-card .btn--outline {
+      background-color: transparent;
+      border: 2px solid var(--color-accent);
+      color: var(--color-accent);
+    }
+    .contact-card .btn--outline:hover {
+      background-color: var(--color-accent);
+      color: #121212;
+    }
+
+    /* QR Section */
+    .qr-section {
+      padding: 40px 0 60px;
+    }
+    .qr-section__title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--color-heading);
+      margin-bottom: 12px;
+    }
+    .qr-section__subtitle {
+      text-align: center;
+      color: var(--color-text-secondary);
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .qr-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.25s;
+    }
+    .qr-card:hover { border-color: var(--color-accent); }
+    .qr-card__qr {
+      width: 140px;
+      height: 140px;
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .qr-card h4 {
+      color: var(--color-heading);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .qr-card p {
+      color: var(--color-text-secondary);
+      font-size: 0.8rem;
+    }
+
+    
+    .address-block {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .address-block h2 {
+      color: var(--color-heading);
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+    .address-block address {
+      font-style: normal;
+      color: var(--color-text);
+      font-size: 1.1rem;
+      line-height: 2;
+    }
+    .address-block address span {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+    .address-block .work-hours {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+  
+    .footer {
+      background-color: var(--color-footer-bg);
+      border-top: 2px solid var(--color-accent);
+      padding: 40px 20px 20px;
+    }
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer__column h4 {
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .footer__column a {
+      display: block;
+      color: #B0B0B0;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .footer__column a:hover { color: var(--color-accent); }
+    .footer__bottom {
+      border-top: 1px solid #222222;
+      margin-top: 40px;
+      padding-top: 24px;
+      text-align: center;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .copyright { color: #555555; font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      .hero__title { font-size: 2rem; }
+      .header__inner { flex-direction: column; gap: 16px; }
+      .nav__list { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .qr-grid { grid-template-columns: 1fr 1fr; }
+      .footer__inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">kir<span class="logo__accent">pc</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="index.html" class="nav__link">сервис</a></li>
+          <li class="nav__item"><a href="repair.html" class="nav__link">ремонт</a></li>
+          <li class="nav__item"><a href="clean.html" class="nav__link">чистка</a></li>
+          <li class="nav__item"><a href="repair.html" class="nav__link">диагностика</a></li>
+          <li class="nav__item"><a href="configurator.html" class="nav__link"</a></li>
+          <li class="nav__item"><a href="ready-pc.html" class="nav__link"></a></li>
+          <li class="nav__item"><a href="contacs.html" class="nav__link nav__link--active">контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+ 
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">Свяжитесь <span>с нами</span></h1>
+      <p class="hero__subtitle">Выберите удобный способ — ответим в течение 15 минут</p>
+    </div>
+  </section>
+
+ 
+  <section class="container">
+    <div class="contact-grid">
+
+   
+      <div class="contact-card">
+        <div class="contact-card__icon">💬</div>
+        <h3>Telegram</h3>
+        <p>Основной канал связи. Отвечаем быстро, можно прислать фото или видео проблемы.</p>
+       <a href="https://t.me/KIR_PC26" target="_blank" class="btn">Написать в Telegram</a>
+      </div>
+
+   
+      <div class="contact-card">
+        <div class="contact-card__icon">📱</div>
+        <h3>WhatsApp</h3>
+        <p>Удобно для голосовых сообщений и быстрых вопросов.</p>
+        <a href="https://wa.me/79956764233" target="_blank" class="btn">Написать в WhatsApp</a>
+      </div>
+
+  
+      <div class="contact-card">
+        <div class="contact-card__icon"></div>
+        <h3>Юла</h3>
+        <p>предоставление услуг/продажа пк деталей</p>
+        <a href="https://youla.ru/user/6351237b66576f39623cb510" target="_blank" class="btn">магазин</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__icon"></div>
+        <h3>Avito</h3>
+        <p>предоставление услуг/продажа пк деталей</p>
+        <a href="" target="_blank" class="btn btn--outline">скоро</a>
+      </div>
+
+      <!-- Звонок -->
+      <div class="contact-card">
+        <div class="contact-card__icon">📞</div>
+        <h3>Позвонить</h3>
+        <p>Для срочных вопросов. Если не отвечаем — мы заняты, перезвоним через 15 минут.</p>
+        <a href="tel:+7 995 696 42-33" class="btn">+7 995 696 42-33</a>
+      </div>
+
+     <div class="contact-card">
+    <div class="contact-card__icon">📧</div>
+    <h3>Почта</h3>
+    <p>Для заявок и деловой связи.</p>
+    <a href="mailto:kir2442shop@gmail.com?subject=Заявка с сайта" class="btn btn--outline">
+      kir2442shop@gmail.com
+    </a>
+  </div>
+    </div>
+  </section>
+
+  
+  <!-- ADDRESS -->
+  <section class="container">
+    <div class="address-block">
+      <h2>наш адрес</h2>
+      <address>
+        <span>ул. Братская 27</span><br><br>
+        <span>+7 995 676 42-33</span>
+      </address>
+      <p class="work-hours">🕐 Работаем каждый день: 10:00 – 20:00</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__column">
+        <h4>Услуги</h4>
+        <a href="repair.html">Ремонт</a>
+        <a href="cleaning.html">Чистка / замена термоинтерфейса</a>
+        <a href="repair.html">Диагностика</a>
+        <a href="configurator.html"></a>
+        <a href="ready-pc.html"></a>
+      </div>
+      <div class="footer__column">
+        <h4>Контакты</h4>
+        <a href="https://t.me/kirpc" target="_blank">Telegram</a>
+        <a href="https://wa.me/79991234567" target="_blank">WhatsApp</a>
+        <a href="https://discord.gg/kirpc" target="_blank">Discord</a>
+      </div>
+      <div class="footer__column">
+        <h4>Адрес</h4>
+        <p style="color: var(--color-footer-text); font-size: 0.9rem; line-height: 1.8;">
+          ул.Брасткая<br>
+          каждый день: 10:00 – 20:00
+        </p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="copyright">&copy; kirpc</p>
+    </div>
+  </footer>
+
+</body>
+</html>

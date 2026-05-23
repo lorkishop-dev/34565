@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог ПК — kirpc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #121212;
+      --color-surface: #1E1E1E;
+      --color-border: #333333;
+      --color-text: #E0E0E0;
+      --color-text-secondary: #A0A0A0;
+      --color-heading: #FFFFFF;
+      --color-accent: #F5B700;
+      --color-accent-hover: #FFD23D;
+      --color-footer-bg: #0A0A0A;
+      --color-footer-text: #888888;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-border);
+      background-color: var(--color-bg);
+    }
+    .header__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-heading);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .logo__accent { color: var(--color-accent); }
+    .nav__list {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav__link {
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav__link:hover { color: var(--color-accent); }
+    .nav__link--active { color: var(--color-accent); }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .hero__title {
+      font-size: 2.5rem;
+      color: var(--color-heading);
+      margin-bottom: 12px;
+    }
+    .hero__title span { color: var(--color-accent); }
+    .hero__subtitle {
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Search */
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      color: var(--color-text);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+    }
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filters select {
+      padding: 10px 14px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      color: var(--color-text);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F5B700' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 32px;
+    }
+    .filters select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+    .btn-reset {
+      padding: 10px 20px;
+      background-color: transparent;
+      border: 1px solid #666;
+      color: #888;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .btn-reset:hover { border-color: #999; color: #CCC; }
+
+    /* Add button */
+    .add-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: var(--color-accent);
+      color: #121212;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: background-color 0.2s;
+    }
+    .add-btn:hover { background-color: var(--color-accent-hover); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 40px 0;
+    }
+    .modal.active { display: flex; }
+    .modal__content {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+    }
+    .modal__content h2 {
+      color: var(--color-heading);
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .modal__content input,
+    .modal__content select,
+    .modal__content textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      color: var(--color-text);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .modal__content input:focus,
+    .modal__content select:focus,
+    .modal__content textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+    .modal__content textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .modal__content label {
+      display: block;
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+    .modal__content .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: var(--color-accent);
+      color: #121212;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: var(--font-main);
+      text-align: center;
+    }
+    .modal__content .btn:hover { background-color: var(--color-accent-hover); }
+    .modal__content .btn--close {
+      background-color: transparent;
+      border: 1px solid #555;
+      color: #888;
+      margin-top: 8px;
+    }
+    .modal__content .btn--close:hover {
+      background-color: #222;
+      color: #CCC;
+    }
+    .image-preview {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: none;
+      background-color: var(--color-bg);
+    }
+    .image-preview.show { display: block; }
+    .modal__content input[type="file"] {
+      padding: 10px;
+    }
+    .modal__content input[type="file"]::file-selector-button {
+      background-color: #333;
+      color: #CCC;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 10px;
+      font-family: var(--font-main);
+    }
+
+    /* Listing Grid */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding-bottom: 40px;
+    }
+    .listing-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .listing-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-4px);
+    }
+    .listing-card__image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #1A1A1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: 3rem;
+    }
+    .listing-card__body {
+      padding: 16px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .listing-card__title {
+      color: var(--color-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .listing-card__spec {
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+    .listing-card__price {
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .listing-card__delete {
+      display: inline-block;
+      color: #666;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: color 0.2s;
+    }
+    .listing-card__delete:hover { color: #E53935; }
+    .no-listings {
+      text-align: center;
+      color: var(--color-text-secondary);
+      padding: 60px 0;
+      font-size: 1rem;
+      grid-column: 1 / -1;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-footer-bg);
+      border-top: 2px solid var(--color-accent);
+      padding: 40px 20px 20px;
+      margin-top: 80px;
+    }
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer__column h4 {
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .footer__column a {
+      display: block;
+      color: #B0B0B0;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .footer__column a:hover { color: var(--color-accent); }
+    .footer__bottom {
+      border-top: 1px solid #222222;
+      margin-top: 40px;
+      padding-top: 24px;
+      text-align: center;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .copyright { color: #555555; font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      .hero__title { font-size: 2rem; }
+      .header__inner { flex-direction: column; }
+      .nav__list { justify-content: center; }
+      .search-bar { flex-direction: column; }
+      .filters { flex-direction: column; }
+      .filters select { width: 100%; }
+      .listings-grid { grid-template-columns: 1fr; }
+      .footer__inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">kir<span class="logo__accent">pc</span></a>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="index.html#services" class="nav__link">сервис</a></li>
+          <li class="nav__item"><a href="repair.html" class="nav__link">ремонт</a></li>
+          <li class="nav__item"><a href="cleaning.html" class="nav__link">чистка</a></li>
+          <li class="nav__item"><a href="diagnostic.html" class="nav__link">диагностика</a></li>
+          <li class="nav__item"><a href="configurator.html" class="nav__link">конфигуратор</a></li>
+          <li class="nav__item"><a href="ready-pc.html" class="nav__link">готовые пк</a></li>
+          <li class="nav__item"><a href="catalog.html" class="nav__link nav__link--active">каталог</a></li>
+          <li class="nav__item"><a href="contacts.html" class="nav__link">контакты</a></li>
+          <li class="nav__item"><a href="terms.html" class="nav__link">соглашение</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">Каталог <span>объявлений</span></h1>
+      <p class="hero__subtitle">Покупайте и продавайте ПК, комплектующие и готовые сборки</p>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTERS -->
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Поиск по названию...">
+      <a href="#" class="add-btn" id="openModal">+ Добавить объявление</a>
+    </div>
+
+    <div class="filters">
+      <select id="filterCpu">
+        <option value="">Все процессоры</option>
+        <option value="Intel">Intel</option>
+        <option value="AMD">AMD</option>
+      </select>
+      <select id="filterGpu">
+        <option value="">Все видеокарты</option>
+        <option value="NVIDIA">NVIDIA</option>
+        <option value="AMD">AMD Radeon</option>
+      </select>
+      <select id="filterRam">
+        <option value="">Любой объём ОЗУ</option>
+        <option value="8">8 GB</option>
+        <option value="16">16 GB</option>
+        <option value="32">32 GB</option>
+        <option value="64">64 GB</option>
+      </select>
+      <select id="filterType">
+        <option value="">Тип устройства</option>
+        <option value="ПК">Готовый ПК</option>
+        <option value="Видеокарта">Видеокарта</option>
+        <option value="Процессор">Процессор</option>
+        <option value="Ноутбук">Ноутбук</option>
+        <option value="Комплектующие">Комплектующие</option>
+      </select>
+      <button class="btn-reset" id="resetFilters">Сбросить</button>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid">
+      <p class="no-listings">Нет объявлений. Будьте первым!</p>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal__content">
+      <h2>Новое объявление</h2>
+      <label>Название *</label>
+      <input type="text" id="listingTitle" placeholder="Например: Игровой ПК RTX 4070">
+      
+      <label>Тип устройства</label>
+      <select id="listingType">
+        <option value="">Выберите тип</option>
+        <option value="ПК">Готовый ПК</option>
+        <option value="Видеокарта">Видеокарта</option>
+        <option value="Процессор">Процессор</option>
+        <option value="Ноутбук">Ноутбук</option>
+        <option value="Комплектующие">Комплектующие</option>
+      </select>
+      
+      <label>Процессор</label>
+      <input type="text" id="listingCpu" placeholder="Intel Core i5-12400F">
+      
+      <label>Видеокарта</label>
+      <input type="text" id="listingGpu" placeholder="NVIDIA RTX 4060">
+      
+      <label>Оперативная память</label>
+      <input type="text" id="listingRam" placeholder="16GB DDR5">
+      
+      <label>Цена (₽) *</label>
+      <input type="text" id="listingPrice" placeholder="85000">
+      
+      <label>Описание</label>
+      <textarea id="listingDesc" placeholder="Опишите состояние, комплектацию, причину продажи..."></textarea>
+      
+      <label>Фото</label>
+      <input type="file" id="listingImage" accept="image/*">
+      <img class="image-preview" id="imagePreview" alt="Предпросмотр фото">
+      
+      <label>Секретный код *</label>
+      <input type="password" id="secretCode" placeholder="Введите код для публикации">
+      
+      <button class="btn" id="saveListing">Опубликовать</button>
+      <button class="btn btn--close" id="closeModal">Отмена</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__column">
+        <h4>Услуги</h4>
+        <a href="repair.html">Ремонт</a>
+        <a href="cleaning.html">Чистка</a>
+        <a href="diagnostic.html">Диагностика</a>
+        <a href="configurator.html">Конфигуратор</a>
+        <a href="ready-pc.html">Готовые ПК</a>
+        <a href="catalog.html">Каталог</a>
+      </div>
+      <div class="footer__column">
+        <h4>Контакты</h4>
+        <a href="https://t.me/kirpc">Telegram</a>
+        <a href="https://wa.me/79991234567">WhatsApp</a>
+        <a href="https://discord.gg/kirpc">Discord</a>
+      </div>
+      <div class="footer__column">
+        <h4>Адрес</h4>
+        <p style="color:#888;font-size:0.9rem;line-height:1.8;">
+          ул. Техническая, д. 15<br>
+          каждый день: 10:00 – 20:00
+        </p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="copyright">&copy; kirpc</p>
+    </div>
+  </footer>
+
+  <script>
+  // Глобальная функция удаления
+  function deleteListing(id) {
+    var code = prompt('Введите секретный код для удаления:');
+    if (code === null) return;
+    if (code !== 'kirpc2026') {
+      alert('Неверный код');
+      return;
+    }
+    if (confirm('Удалить объявление?')) {
+      var listings = JSON.parse(localStorage.getItem('catalogListings') || '[]');
+      listings = listings.filter(function(item) { return item.id !== id; });
+      localStorage.setItem('catalogListings', JSON.stringify(listings));
+      location.reload();
+    }
+  }
+
+  (function() {
+    var SECRET = 'kirpc2026';
+
+    var listings = JSON.parse(localStorage.getItem('catalogListings') || '[]');
+    var grid = document.getElementById('listingsGrid');
+    var modal = document.getElementById('modal');
+    var openBtn = document.getElementById('openModal');
+    var closeBtn = document.getElementById('closeModal');
+    var saveBtn = document.getElementById('saveListing');
+    var searchInput = document.getElementById('searchInput');
+    var filterCpu = document.getElementById('filterCpu');
+    var filterGpu = document.getElementById('filterGpu');
+    var filterRam = document.getElementById('filterRam');
+    var filterType = document.getElementById('filterType');
+    var resetBtn = document.getElementById('resetFilters');
+    var imagePreview = document.getElementById('imagePreview');
+    var listingImage = document.getElementById('listingImage');
+    var imageData = '';
+
+    listingImage.addEventListener('change', function() {
+      var file = this.files[0];
+      if (file) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          imageData = e.target.result;
+          imagePreview.src = imageData;
+          imagePreview.classList.add('show');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        imageData = '';
+        imagePreview.classList.remove('show');
+      }
+    });
+
+    openBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      modal.classList.add('active');
+    });
+    closeBtn.addEventListener('click', function() {
+      modal.classList.remove('active');
+      clearForm();
+    });
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        clearForm();
+      }
+    });
+
+    function clearForm() {
+      document.getElementById('listingTitle').value = '';
+      document.getElementById('listingType').value = '';
+      document.getElementById('listingCpu').value = '';
+      document.getElementById('listingGpu').value = '';
+      document.getElementById('listingRam').value = '';
+      document.getElementById('listingPrice').value = '';
+      document.getElementById('listingDesc').value = '';
+      document.getElementById('secretCode').value = '';
+      listingImage.value = '';
+      imageData = '';
+      imagePreview.classList.remove('show');
+    }
+
+    saveBtn.addEventListener('click', function() {
+      var title = document.getElementById('listingTitle').value.trim();
+      var type = document.getElementById('listingType').value;
+      var cpu = document.getElementById('listingCpu').value.trim();
+      var gpu = document.getElementById('listingGpu').value.trim();
+      var ram = document.getElementById('listingRam').value.trim();
+      var price = document.getElementById('listingPrice').value.trim();
+      var desc = document.getElementById('listingDesc').value.trim();
+      var code = document.getElementById('secretCode').value.trim();
+
+      if (!title || !price) {
+        alert('Название и цена обязательны');
+        return;
+      }
+
+      if (code !== SECRET) {
+        alert('Неверный секретный код');
+        return;
+      }
+
+      listings.unshift({
+        id: Date.now(),
+        title: title,
+        type: type,
+        cpu: cpu,
+        gpu: gpu,
+        ram: ram,
+        price: price,
+        desc: desc,
+        image: imageData,
+        date: new Date().toLocaleDateString('ru-RU')
+      });
+
+      localStorage.setItem('catalogListings', JSON.stringify(listings));
+      modal.classList.remove('active');
+      clearForm();
+      renderListings();
+    });
+
+    function renderListings() {
+      var search = searchInput.value.toLowerCase();
+      var cpuFilter = filterCpu.value;
+      var gpuFilter = filterGpu.value;
+      var ramFilter = filterRam.value;
+      var typeFilter = filterType.value;
+
+      var filtered = listings.filter(function(item) {
+        var matchSearch = !search || item.title.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+        var matchCpu = !cpuFilter || item.cpu.toLowerCase().includes(cpuFilter.toLowerCase());
+        var matchGpu = !gpuFilter || item.gpu.toLowerCase().includes(gpuFilter.toLowerCase());
+        var matchRam = !ramFilter || item.ram.includes(ramFilter);
+        var matchType = !typeFilter || item.type === typeFilter;
+        return matchSearch && matchCpu && matchGpu && matchRam && matchType;
+      });
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="no-listings">Ничего не найдено</p>';
+        return;
+      }
+
+      filtered.forEach(function(item) {
+        var card = document.createElement('div');
+        card.className = 'listing-card';
+
+        var imageHtml;
+        if (item.image) {
+          imageHtml = '<img src="' + item.image + '" class="listing-card__image" alt="Фото" style="object-fit:cover;">';
+        } else {
+          imageHtml = '<div class="listing-card__image">📷</div>';
+        }
+
+        var bodyHtml = '<div class="listing-card__body">';
+        bodyHtml += '<div class="listing-card__title">' + escapeHtml(item.title) + '</div>';
+        if (item.type) bodyHtml += '<div class="listing-card__spec">Тип: ' + escapeHtml(item.type) + '</div>';
+        if (item.cpu) bodyHtml += '<div class="listing-card__spec">Процессор: ' + escapeHtml(item.cpu) + '</div>';
+        if (item.gpu) bodyHtml += '<div class="listing-card__spec">Видеокарта: ' + escapeHtml(item.gpu) + '</div>';
+        if (item.ram) bodyHtml += '<div class="listing-card__spec">ОЗУ: ' + escapeHtml(item.ram) + '</div>';
+        if (item.desc) bodyHtml += '<div class="listing-card__spec">' + escapeHtml(item.desc) + '</div>';
+        bodyHtml += '<div class="listing-card__price">' + parseInt(item.price).toLocaleString('ru-RU') + ' ₽</div>';
+        bodyHtml += '<span class="listing-card__delete" onclick="deleteListing(' + item.id + ')">Удалить</span>';
+        bodyHtml += '</div>';
+
+        card.innerHTML = imageHtml + bodyHtml;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    searchInput.addEventListener('input', renderListings);
+    filterCpu.addEventListener('change', renderListings);
+    filterGpu.addEventListener('change', renderListings);
+    filterRam.addEventListener('change', renderListings);
+    filterType.addEventListener('change', renderListings);
+
+    resetBtn.addEventListener('click', function() {
+      searchInput.value = '';
+      filterCpu.value = '';
+      filterGpu.value = '';
+      filterRam.value = '';
+      filterType.value = '';
+      renderListings();
+    });
+
+    renderListings();
+  })();
+</script>
+    
+</body>
+</html>

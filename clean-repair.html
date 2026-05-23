@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сервис — kirpc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #121212;
+      --color-text: #E0E0E0;
+      --color-heading: #FFFFFF;
+      --color-accent: #F5B700;
+      --color-accent-hover: #FFD23D;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: var(--color-heading);
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+    h1 span { color: var(--color-accent); }
+
+    .buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 20px 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      border: 2px solid var(--color-accent);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      min-width: 200px;
+    }
+
+    .btn--repair {
+      background-color: var(--color-accent);
+      color: #121212;
+    }
+    .btn--repair:hover { background-color: var(--color-accent-hover); }
+
+    .btn--clean {
+      background-color: transparent;
+      color: var(--color-accent);
+    }
+    .btn--clean:hover {
+      background-color: var(--color-accent);
+      color: #121212;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #888;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-top: 32px;
+    }
+    .back-link:hover { color: var(--color-accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Выберите <span>услугу</span></h1>
+    <div class="buttons">
+      <a href="repair.html" class="btn btn--repair">🔧 Ремонт</a>
+      <a href="clean.html" class="btn btn--clean">🧹 Чистка</a>
+    </div>
+    <a href="index.html" class="back-link">← На главную</a>
+  </div>
+</body>
+</html>
